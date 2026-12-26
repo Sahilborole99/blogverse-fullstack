@@ -1,25 +1,27 @@
+import { API_URL } from "../config.js";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
-import {useAuth} from '../context-api/AuthContext'
+import { useAuth } from "../context-api/AuthContext";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const {login}=useAuth()
-  
+  const { login } = useAuth();
+
   const navigate = useNavigate();
-  
+
   const handleLogin = async () => {
     try {
-      const res = await axios.post("http://localhost:4002/api/user/login", {
+      const res = await axios.post(`${API_URL}/api/user/login`, {
         email,
         password,
       });
-      console.log(res.data);
-      login(res.data.token)
+
+      login(res.data.token);
       alert(res.data.message);
       navigate("/");
+
     } catch (err) {
       alert(err.response?.data?.error || "Login Failed");
     }
@@ -28,7 +30,9 @@ function Login() {
   return (
     <div className="flex items-center justify-center h-screen bg-slate-100">
       <div className="bg-white w-80 p-6 rounded-xl shadow-lg">
-        <h2 className="text-2xl font-bold text-center mb-5">Login</h2>
+        <h2 className="text-2xl font-bold text-center mb-5">
+          Login
+        </h2>
 
         <input
           type="email"

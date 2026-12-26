@@ -1,3 +1,4 @@
+import { API_URL } from "../config.js";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
@@ -17,7 +18,7 @@ function Signup() {
 
     try {
       const res = await axios.post(
-        "http://localhost:4002/api/user/signup",
+        `${API_URL}/api/user/signup`,
         {
           username,
           email,
@@ -29,7 +30,7 @@ function Signup() {
       navigate("/");
 
     } catch (error) {
-      console.error("Signup Error:", error);
+      console.error("Signup Error:", error.message);
 
       alert(
         error.response?.data?.error ||

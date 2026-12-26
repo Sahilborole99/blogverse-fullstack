@@ -14,8 +14,13 @@ const app = express();
 connectDB();
 
 // CORS Configuration
+const allowedOrigins = [
+    'http://localhost:5173',
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin: allowedOrigins,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -23,6 +28,11 @@ app.use(cors({
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Backend Status
+app.get('/', (req, res) => {
+    res.send('BlogVerse Backend is running successfully!');
+});
 
 // API Routes
 app.use('/api', routes);

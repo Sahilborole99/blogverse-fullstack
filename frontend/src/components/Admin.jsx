@@ -1,4 +1,4 @@
-
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../context-api/AuthContext";
 
@@ -9,14 +9,12 @@ function Admin() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [editId, setEditId] = useState(null);
-
-  // Backend error message
   const [error, setError] = useState("");
 
   // Get posts
   const getPosts = async () => {
     try {
-      const response = await fetch("http://localhost:4002/api/fetch");
+      const response = await fetch(`${API_URL}/api/fetch`);
 
       const data = await response.json();
 
@@ -46,7 +44,7 @@ function Admin() {
 
       if (editId) {
         response = await fetch(
-          `http://localhost:4002/api/update/${editId}`,
+          `${API_URL}/api/update/${editId}`,
           {
             method: "PUT",
             headers: {
@@ -61,7 +59,7 @@ function Admin() {
         );
       } else {
         response = await fetch(
-          "http://localhost:4002/api/send",
+          `${API_URL}/api/send`,
           {
             method: "POST",
             headers: {
@@ -78,8 +76,6 @@ function Admin() {
 
       const data = await response.json();
 
-      // This will catch:
-      // { error: "Admin Only" }
       if (!response.ok) {
         setError(data.error || "Something went wrong");
         return;
@@ -109,7 +105,7 @@ function Admin() {
 
     try {
       const response = await fetch(
-        `http://localhost:4002/api/delete/${id}`,
+        `${API_URL}/api/delete/${id}`,
         {
           method: "DELETE",
           headers: {
@@ -159,7 +155,7 @@ function Admin() {
           </p>
         </div>
 
-        {/* Your existing form */}
+        {/* Existing Form */}
         <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 mb-10">
 
           <div className="flex items-center justify-between mb-6">
@@ -339,6 +335,6 @@ function Admin() {
       </div>
     </div>
   );
-
 }
+
 export default Admin;

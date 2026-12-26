@@ -1,3 +1,4 @@
+import { API_URL } from "../config.js";
 import React, { useEffect, useState } from 'react'
 import Navbar from "./Navbar"
 import Footer from "./Footer"
@@ -12,7 +13,7 @@ function Home() {
       console.log("Calling...")
 
       try {
-        const response = await fetch("http://localhost:4002/api/fetch");
+        const response = await fetch(`${API_URL}/api/fetch`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch todos")
