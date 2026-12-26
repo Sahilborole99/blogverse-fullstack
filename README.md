@@ -2,35 +2,46 @@
 
 ## Project Overview
 
-BlogVerse is a full-stack blogging web application
-developed using React.js and Node.js. It provides
-user authentication, blog posts, and an admin
-dashboard through a user-friendly interface.
+BlogVerse is a full-stack blogging web application developed
+using React.js, Node.js, and MongoDB. It provides user
+authentication, blog management, and an admin dashboard
+through a clean and user-friendly interface.
 
 ## Features
 
-- User Registration and Login
+- User Signup and Login
 - User Authentication
-- Blog Posts
-- Admin Dashboard
 - User Logout
+- Create, Read, Update, and Delete Blog Posts (CRUD)
+- Admin Dashboard
+- Blog Post Management
 - Frontend and Backend Integration
+- MongoDB Database Integration
 
 ## Technologies Used
 
 ### Frontend
+
 - React.js
 - JavaScript
 - HTML5
 - CSS3
 - Tailwind CSS
 - Vite
+- Axios
+- React Router
 
 ### Backend
+
 - Node.js
 - REST API
 
+### Database
+
+- MongoDB
+
 ### Development Tools
+
 - Visual Studio Code
 - Git
 - GitHub
@@ -40,36 +51,60 @@ dashboard through a user-friendly interface.
 ```text
 blogverse-fullstack/
 ├── backend/
+│   ├── controllers/
+│   ├── database/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── index.js
+│   └── package.json
 ├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── package.json
+├── screenshots/
+│   ├── Login.png
+│   ├── Signup.png
+│   ├── Home.png
+│   └── Admin.png
 └── README.md
 ```
 
-## Installation
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Sahilborole99/blogverse-fullstack.git
 cd blogverse-fullstack
 ```
 
-### Backend Setup
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Configure the required environment variables in
-a local `.env` file before starting the backend.
+Create a local `.env` file inside the backend folder
+and configure the required environment variables,
+including the MongoDB connection settings.
+
+Start the backend server:
 
 ```bash
-node index.js
+npm start
 ```
 
-### Frontend Setup
+Backend URL:
 
-Open a new terminal:
+```text
+http://localhost:4002
+```
+
+### 3. Frontend Setup
+
+Open a new terminal from the main project folder:
 
 ```bash
 cd frontend
@@ -77,14 +112,48 @@ npm install
 npm run dev
 ```
 
-Open the frontend URL displayed in the terminal.
+Frontend URL (default):
+
+```text
+http://localhost:5173
+```
+
+## Project Screenshots
+
+### Login Page
+
+![Login Page](screenshots/Login.png)
+
+### Signup Page
+
+![Signup Page](screenshots/Signup.png)
+
+### Home Page
+
+![Home Page](screenshots/Home.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](screenshots/Admin.png)
+
+## Future Enhancements
+
+- Blog Categories and Search
+- Blog Image Upload
+- Comments and Likes
+- Pagination
+- Live Deployment
 
 ## Developer
 
-Sahil Borole
+**Sahil Borole**
 
-GitHub: https://github.com/Sahilborole99
+GitHub: [Sahilborole99](https://github.com/Sahilborole99)
 
 ## Project Status
 
 Under active development.
+
+## Repository
+
+https://github.com/Sahilborole99/blogverse-fullstack
